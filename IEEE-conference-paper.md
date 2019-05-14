@@ -12,12 +12,15 @@ Department of Computer Engineering
 
  
 Abstract— People with intellectual and developmental disabilities have difficulty in communicating. The aim of the project is to make people's lives easier by enabling them to communicate more effectively with their environment. We examine sentences on children’s book with the Turkish language, a morphological rich language. The main function of our project is to translate Turkish texts into corresponding pictographs. The methods that we used consists of syntax analysis tool, linking structure that links pictograms to database, pictogram selecting structure and morphological analysis tool.
+
 I.	INTRODUCTION 
+
 Many people suffer from language disorders that affect their communicative capabilities. Augmentative and alternative communication devices assist learning process through graphical representation of common words. In this study, a complete text-to-pictogram (or speech to pictogram) system will be developed which is able to simplify complex texts and ease its comprehension with pictograms. To achieve this, content words and important actions in Turkish must be determined. Several pictogram databases (Sclera/Beta) in varying detail must be utilized and map with the content words in database. Developed system will provide two-way conversion from pictogram to text / text to pictogram. The system will be supported using Natural Language Processing (NLP) tasks based on lexical and syntax analysis of Turkish.
 The purpose of the project is allowing people with cognitive disabilities that limit their communicative capabilities. We believe that our application can increase quality of their lives. Our project focus on socialization of people with communicative and Intellectual or Developmental Disabilities (IDD) that knows Turkish language. In a few words, we developed a software application that translate Turkish sentences to special images called pictogram. We did research and studied on Turkish grammar and implemented this grammar in software application.
 
 
 II.	RELATED WORK
+
  The implementation of NLP in various areas can't be ignored. This main aim of this project is allowing people with cognitive disabilities to use the internet can increase their quality of life. Augmentative and Alternative Communication (AAC) assists people with severe communication disabilities to be more socially active in interpersonal interaction, learning, education, community activities, employment, volunteering, and care management.
 
 Only few works related to the task of translating texts for pictographic communication can be found in the literature. One of the most related work for our project is [1] Linking Pictographs to SynSets Sclera2Cornetto. This document is about a resource linking the Sclera pictographs to synonym sets in lexical-semantic database (Cornetto) which is linked to the EuroWordNet [2] consisting of 118 000 synonym sets (SynSets) which are linked to each other through several relationships such as hyponymy, meronymy, and antonymy.
@@ -72,7 +75,9 @@ IV.	EXPERIMENTAL RESULTS
 
 
 Total Morphed Words	Sentences	Related	Unrelated	Nothing
+
 532	53	322	72	138
+
 100%	100%	60.52%	13.53%	25.93%
 
 We tried a half of child story “Rapunzel Masalı” for input. We wanted to see how pictograms related and understandable.
