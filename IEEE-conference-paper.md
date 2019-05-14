@@ -20,7 +20,7 @@ The purpose of the project is allowing people with cognitive disabilities that l
 II.	RELATED WORK
  The implementation of NLP in various areas can't be ignored. This main aim of this project is allowing people with cognitive disabilities to use the internet can increase their quality of life. Augmentative and Alternative Communication (AAC) assists people with severe communication disabilities to be more socially active in interpersonal interaction, learning, education, community activities, employment, volunteering, and care management.
 
-Only few works related to the task of translating texts for pictographic communication can be found in the literature. One of the most related work for our project is [1] Linking Pictographs to SynSets: Sclera2Cornetto. This document is about a resource linking the Sclera pictographs to synonym sets in lexical-semantic database (Cornetto) which is linked to the EuroWordNet [2] consisting of 118 000 synonym sets (SynSets) which are linked to each other through several relationships such as hyponymy, meronymy, and antonymy.
+Only few works related to the task of translating texts for pictographic communication can be found in the literature. One of the most related work for our project is [1] Linking Pictographs to SynSets Sclera2Cornetto. This document is about a resource linking the Sclera pictographs to synonym sets in lexical-semantic database (Cornetto) which is linked to the EuroWordNet [2] consisting of 118 000 synonym sets (SynSets) which are linked to each other through several relationships such as hyponymy, meronymy, and antonymy.
 
          Sclera [1] is a large set of mainly black-and-white pictographs. Usually these were used as directives, just like the pictographs we are come across with in everyday life (figure 1 [1]). When people are not able to write and/or read ﬂuently, pictographs may provide a solution. Therefore, schools and institutes for people with IDD have since long been using pictographs to guide them.
 
@@ -43,16 +43,22 @@ The document called Text-to-Pictogram Summarization for Augmentative and Alterna
 The study called PictNet: Semantic Infrastructure for Pictogram Communication [8] is an online pictogram communication system. This study designed for children from any different country by reflecting each user’s cultural background. It was suggested that WordNet, an online lexical reference system, supports most of the new concepts requested by children with keeping its consistency. It was confirmed that findability and scalability are realized by grounding PictNet repository onto WordNet.
 
 III.	METHODOLOGY
+
        We divided the system 5 parts; Linker, NER, GUI, Morphological Analysis, Pictogram Retriever. Let’s look how are they work;
 A.	Linker
+
        This process provides to access easily pictograms through SynSets. Simply, pictograms name reference to SynSets ID. On related work, they done this with manual work. But, we did with automatically. We decided to retrieve and link pictogram name’s lemma(s) to related all SynSet IDs. Also, for database search, we added lemma and POS to database.
 B.	NER
+
 This process provides detection of proper nouns. First, it trains a NER Model using Zemberek [3], to be able to detect proper nouns, using train and dev datasets. After the model is created, it takes sentence as an input then detects proper nouns.
 C.	GUI
+
 This process provides simple Gui for user interaction. It takes user input and sends it to other classes. Then, receives the pictogram list and displays it to user
 D.	Morphological Analysis
+
 This process provides tagging, lemma extraction and syntax analysis. After retrieving user input, it splits the user input into sentences an analyze each sentence morphologically and extracts lemma and POS of each word, while doing this it also checks for special conditions such as named entities, noun-phrases, null-subject, preposition and postposition and tags them accordingly. Syntax analysis, dependency parser, is only used for detecting subject, to construct a dependency parser, METU Treebank [9-11] and MaltParser [12] and its algorithms [13] is used.
 E.	Pictogram Retriever
+
        This process provides to retrieve related and correct pictograms through tagged and other elements of parameter Morphed List. There is one main function that use utility other functions like lexical search, query builder and combinator, remove Lemma Pos. Because, when everything executes in one function, we prevented multiple opening database connection. Basically, Main function firstly, check elements that are simple. Add the pictogram related element condition. Other tagged ones go to lexical search and database search. Let’s look first main function, after utilities.
 
 
@@ -85,17 +91,29 @@ Future work consists of implementing A* search algorithm (Artificial Intelligenc
 REFERENCES
 
 [1]	Vandeghinste, V., & Schuurman, I. (2014). Linking Pictographs to Synsets: Sclera2Cornetto. In LREC (pp. 3404-3410).
+
 [2]	Vossen, P. J. T. M. (2002). EuroWordNet: general document.
+
 [3]	https://github.com/ahmetaa/zemberek-nlp
+
 [4]	Akın, A. A., & Akın, M. D. (2007). Zemberek, an open source nlp framework for turkic languages. Structure, 10, 1-5.
+
 [5]	Ehsani, R., E. Solak, O. T. Yildiz, "Constructing a WordNet for Turkish Using Manual and Automatic Annotation", ACM Transactions on Asian and Low-Resource Language Information Processing, Vol. 17, No. 3, Article 24, 2018.
+
 [6]	Torunoglu-Selamet, D., Pamay, T., & Eryigit, G. (2016). Simplification of Turkish sentences. In The First International Conference on Turkic Computational Linguistics, ss (pp. 55-59).
+
 [7]	Cabello, L., Lleida, E., Simón, J., Miguel, A., & Ortega, A. (2018). Text-to-Pictogram Summarization for Augmentative and Alternative Communication. Procesamiento del Lenguaje Natural, 61, 15-22.
+
 [8]	Sasmaz, E., R. Ehsani, O. T. Yildiz, "Hypernym extraction from Wikipedia and Wiktionary", Signal Processing and Communication Applications Conference (SIU), Antalya, Turkey, 2017.
+
 [9]	Gülşen Eryiğit, Tugay İlbay, Ozan Arkan Can. Multiword Expressions in Statistical Dependency Parsing, In Proceedings of the Workshop on Statistical Parsing of Morphologically-Rich Languages SPRML at IWPT, Dublin, October 2011.
+
 [10]	Kemal Oflazer, Bilge Say, Dilek Zeynep Hakkani-Tür, Gökhan Tür,"Building a Turkish Treebank", Invited chapter in "Building and Exploiting Syntactically-annotated Corpora", Anne Abeille Editor, Kluwer Academic Publishers, 2003.
+
 [11]	Nart B. Atalay, Kemal Oflazer, Bilge Say, "The Annotation Process in the Turkish Treebank", in 
+
 [12]	Joakim Nivre and Johan Hall and Jens Nilsson, MaltParser: A data-driven parser-generator for dependency parsing, In Proc. of LREC-2006, 2006, 2216—2219
+
 [13]	Nivre, J. (2003). An Efficient Algorithm for Projective Dependency Parsing. In Proceedings of the 8th International Workshop on Parsing Technologies (IWPT 03), Nancy, France, 23-25 April 2003, pp. 149-160.
  
 
